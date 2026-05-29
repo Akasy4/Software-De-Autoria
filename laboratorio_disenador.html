@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nodo 3: El Laboratorio del Diseñador</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&family=DM+Sans:wght@400;700&family=Source+Code+Pro:wght@400;700&family=Pacifico&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7C3AED;
+    --purple-light: #EDE9FE;
+    --purple-mid: #A78BFA;
+    --teal: #0D9488;
+    --teal-light: #CCFBF1;
+    --coral: #F97316;
+    --coral-light: #FFF7ED;
+    --pink: #EC4899;
+    --pink-light: #FCE7F3;
+    --gold: #F59E0B;
+    --gold-light: #FEF3C7;
+    --bg: #F8F7FF;
+    --surface: #FFFFFF;
+    --text: #1E1B4B;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --success: #10B981;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .lab-header {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+    color: white;
+    padding: 2rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .lab-header::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+    top: -80px; right: -60px;
+  }
+  .lab-header::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    bottom: -60px; left: 30px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .lab-header h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .lab-header p {
+    opacity: 0.85;
+    font-size: 1rem;
+  }
+  .stars-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1rem;
+  }
+  .star { font-size: 1.3rem; }
+  .star.lit { filter: drop-shadow(0 0 6px rgba(255,200,0,0.8)); }
+  .xp-label {
+    background: rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-left: auto;
+  }
+
+  /* TABS */
+  .tabs-wrapper {
+    background: white;
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 1rem 0.75rem 0.85rem;
+    border: none;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .tab-btn .tab-icon { font-size: 1.3rem; }
+  .tab-btn.active {
+    color: var(--purple);
+    border-bottom-color: var(--purple);
+  }
+  .tab-btn:hover:not(.active) {
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  /* CONTENT SECTIONS */
+  .content { padding: 1.5rem; max-width: 800px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .station-tag {
+    display: inline-block;
+    background: var(--purple-light);
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 0.4rem;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ===== SECCIÓN 1: COLORES ===== */
+  .color-lab {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media(max-width: 560px) { .color-lab { grid-template-columns: 1fr; } }
+  .color-controls { display: flex; flex-direction: column; gap: 10px; }
+  .color-swatch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .color-swatch:hover { transform: translateX(4px); }
+  .color-swatch.selected { border-color: var(--text); box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+  .swatch-dot { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
+  .swatch-info { display: flex; flex-direction: column; }
+  .swatch-name { font-weight: 800; font-size: 0.95rem; }
+  .swatch-emotion { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+  .poster-preview {
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  .poster-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.8;
+  }
+  .poster-title { font-size: 1.4rem; font-weight: 900; }
+  .poster-sub { font-size: 0.8rem; opacity: 0.8; }
+  .poster-btn {
+    border: 2px solid currentColor;
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+
+  .color-fact {
+    background: var(--purple-light);
+    border-left: 4px solid var(--purple);
+    padding: 0.9rem 1rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--purple);
+    margin-top: 1rem;
+    line-height: 1.5;
+    transition: all 0.3s;
+  }
+
+  .quiz-box {
+    background: var(--gold-light);
+    border: 2px dashed var(--gold);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-top: 1rem;
+  }
+  .quiz-question {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .quiz-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .quiz-opt {
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 2px solid #D97706;
+    background: white;
+    color: #92400E;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover { background: var(--gold); color: white; border-color: var(--gold); }
+  .quiz-opt.correct { background: var(--success); border-color: var(--success); color: white; }
+  .quiz-opt.wrong { background: #EF4444; border-color: #EF4444; color: white; }
+  .quiz-feedback {
+    margin-top: 0.75rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-height: 22px;
+    transition: all 0.3s;
+  }
+
+  /* COLOR MIXER */
+  .mixer-section { margin-top: 1.5rem; }
+  .mixer-title { font-weight: 900; font-size: 1.1rem; margin-bottom: 0.75rem; }
+  .mixer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+  }
+  .mixer-color {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    margin: 0 auto 6px;
+    transition: all 0.3s;
+  }
+  .mixer-label { font-weight: 700; font-size: 0.8rem; color: var(--muted); }
+  .mixer-arrow { font-size: 1.5rem; color: var(--muted); }
+  .mixer-result { font-weight: 800; font-size: 0.85rem; color: var(--text); margin-top: 4px; }
+  .mixer-btns { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
+  .mixer-btn {
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mixer-btn:hover { border-color: var(--purple); color: var(--purple); }
+  .mixer-btn .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ===== SECCIÓN 2: TIPOGRAFÍA ===== */
+  .font-lab {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1rem;
+  }
+  @media(max-width: 560px) { .font-lab { grid-template-columns: 1fr; } }
+  .font-list { display: flex; flex-direction: column; gap: 8px; }
+  .font-btn {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .font-btn .font-sample { font-size: 1rem; }
+  .font-btn .font-desc { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .font-btn.active { border-color: var(--purple); background: var(--purple-light); }
+  .font-preview {
+    background: #F9FAFB;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border: 1.5px solid var(--border);
+    min-height: 160px;
+    transition: all 0.3s;
+  }
+  .preview-heading {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+    transition: font-family 0.3s;
+  }
+  .preview-body {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--muted);
+    transition: font-family 0.3s;
+  }
+  .font-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* SIZE SLIDER */
+  .size-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 1rem;
+  }
+  .size-control label { font-weight: 700; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+  .size-control input[type=range] { flex: 1; accent-color: var(--purple); }
+  .size-val {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--purple);
+    min-width: 36px;
+  }
+
+  /* HIERARCHY */
+  .hierarchy-demo {
+    margin-top: 1rem;
+  }
+  .hier-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .hier-bar {
+    height: 8px;
+    border-radius: 100px;
+    background: var(--purple);
+    transition: width 0.4s, opacity 0.3s;
+  }
+  .hier-text { font-weight: 700; font-size: 0.85rem; }
+
+  /* FONT QUIZ */
+  .font-quiz {
+    margin-top: 1rem;
+    background: var(--teal-light);
+    border: 2px dashed var(--teal);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+  .font-quiz-q { font-weight: 800; margin-bottom: 0.75rem; display: flex; gap: 8px; align-items: flex-start; font-size: 0.95rem; }
+  .fq-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .fq-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .fq-card:hover { border-color: var(--teal); }
+  .fq-card.chosen-correct { border-color: var(--success); background: #ECFDF5; }
+  .fq-card.chosen-wrong { border-color: #EF4444; background: #FEF2F2; }
+  .fq-card .fq-label { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+  .fq-card .fq-text { font-size: 1rem; line-height: 1.4; }
+
+  /* ===== SECCIÓN 3: COMPOSICIÓN ===== */
+  .comp-lab {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1rem;
+  }
+  @media(max-width: 560px) { .comp-lab { grid-template-columns: 1fr; } }
+  .comp-list { display: flex; flex-direction: column; gap: 8px; }
+  .comp-btn {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .comp-btn .comp-desc { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .comp-btn.active { border-color: var(--coral); background: var(--coral-light); }
+  .comp-canvas {
+    background: #F9FAFB;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 1.5rem;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s;
+  }
+  .comp-line { background: var(--purple); height: 4px; width: 40px; border-radius: 2px; margin-bottom: 10px; transition: all 0.4s; }
+  .comp-h1 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; transition: all 0.4s; }
+  .comp-h2 { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; transition: all 0.4s; }
+  .comp-cta {
+    display: inline-block;
+    background: var(--text);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    width: fit-content;
+  }
+  .comp-img-placeholder {
+    height: 60px;
+    background: var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: all 0.4s;
+    overflow: hidden;
+  }
+
+  /* REGLA DE TERCIOS */
+  .thirds-demo {
+    position: relative;
+    height: 180px;
+    background: white;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    margin-top: 1rem;
+  }
+  .thirds-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+  }
+  .thirds-cell { border: 1px dashed rgba(124,58,237,0.3); }
+  .thirds-point {
+    position: absolute;
+    width: 12px; height: 12px;
+    background: var(--coral);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transform: translate(-50%, -50%);
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    cursor: pointer;
+  }
+  .thirds-element {
+    position: absolute;
+    background: var(--purple-light);
+    border: 2px solid var(--purple-mid);
+    border-radius: var(--radius-sm);
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--purple);
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* ESPACIO NEGATIVO */
+  .negative-demo {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .neg-card {
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: white;
+    position: relative;
+  }
+  .neg-label {
+    position: absolute;
+    top: 6px; left: 8px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+  }
+
+  /* RETO FINAL */
+  .reto-section {
+    background: linear-gradient(135deg, #4F46E5, #7C3AED, #EC4899);
+    color: white;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .reto-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reto-desc { opacity: 0.9; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+  .reto-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .reto-step {
+    background: rgba(255,255,255,0.15);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .reto-num {
+    font-size: 1.4rem;
+    font-weight: 900;
+    opacity: 0.7;
+  }
+  .reto-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .reto-input::placeholder { color: rgba(255,255,255,0.5); }
+  .reto-input:focus { outline: none; border-color: white; }
+  .reto-submit {
+    background: white;
+    color: var(--purple);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reto-submit:hover { transform: scale(1.04); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+
+  /* XP / PROGRESS */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.2);
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+    margin: 1rem 0 0.5rem;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: white;
+    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  /* BOTTOM NAV */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    gap: 10px;
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .nav-btn:hover { border-color: var(--purple); color: var(--purple); }
+  .nav-btn.primary { background: var(--purple); color: white; border-color: var(--purple); }
+  .nav-btn.primary:hover { background: #6D28D9; border-color: #6D28D9; }
+  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: var(--text);
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 280px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* DATO CURIOSO */
+  .dato-card {
+    background: var(--pink-light);
+    border-left: 4px solid var(--pink);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 0.9rem 1rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #831843;
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* GLOSARIO */
+  .glosario {
+    margin-top: 1.5rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: white;
+  }
+  .glosario-header {
+    background: var(--bg);
+    padding: 10px 14px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border-bottom: 1.5px solid var(--border);
+  }
+  .glosario-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+    font-size: 0.88rem;
+  }
+  .glosario-item:last-child { border-bottom: none; }
+  .glosario-term { font-weight: 800; min-width: 90px; color: var(--purple); }
+  .glosario-def { color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="lab-header">
+  <div class="badge">🔬 iDevice · Laboratorio Interactivo</div>
+  <h1>🎨 Nodo 3: El Laboratorio del Diseñador</h1>
+  <p>Conceptos Clave — Explora, experimenta y domina el diseño visual</p>
+  <div class="stars-row">
+    <span class="star lit" id="s1">⭐</span>
+    <span class="star" id="s2">⭐</span>
+    <span class="star" id="s3">⭐</span>
+    <span class="star" id="s4">⭐</span>
+    <span class="star" id="s5">⭐</span>
+    <span class="xp-label" id="xp-label">0 XP</span>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="global-progress" style="width:10%"></div>
+  </div>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)" id="tab0">
+      <span class="tab-icon">🎨</span> Colores
+    </button>
+    <button class="tab-btn" onclick="switchTab(1)" id="tab1">
+      <span class="tab-icon">🔤</span> Tipografía
+    </button>
+    <button class="tab-btn" onclick="switchTab(2)" id="tab2">
+      <span class="tab-icon">📐</span> Composición
+    </button>
+    <button class="tab-btn" onclick="switchTab(3)" id="tab3">
+      <span class="tab-icon">🏆</span> Reto Final
+    </button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ========= SECCIÓN 1: COLORES ========= -->
+<div class="section active" id="sec0">
+  <div class="station-tag">Estación 1 de 3</div>
+  <h2 class="section-title">El Semáforo de las Emociones</h2>
+  <p class="section-desc">Los colores hablan directamente al cerebro. Haz clic en cada color y mira cómo cambia el cartel — y cómo cambia tu emoción al verlo.</p>
+
+  <div class="color-lab">
+    <div class="color-controls">
+      <div class="color-swatch selected" onclick="selectColor(this,'#B91C1C','#F5F5F5','urgencia','rojo','Rojo','Urgencia · Pasión · Energía')" style="background:#FEF2F2; color:#991B1B;">
+        <div class="swatch-dot" style="background:#DC2626;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Rojo</span>
+          <span class="swatch-emotion">Urgencia · Energía</span>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="selectColor(this,'#1D4ED8','#DBEAFE','confianza','azul','Azul','Confianza · Calma · Tecnología')" style="background:#EFF6FF; color:#1e40af;">
+        <div class="swatch-dot" style="background:#2563EB;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Azul</span>
+          <span class="swatch-emotion">Confianza · Calma</span>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="selectColor(this,'#15803D','#DCFCE7','naturaleza','verde','Verde','Naturaleza · Salud · Crecimiento')" style="background:#F0FDF4; color:#166534;">
+        <div class="swatch-dot" style="background:#16A34A;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Verde</span>
+          <span class="swatch-emotion">Naturaleza · Salud</span>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="selectColor(this,'#92400E','#FEF3C7','calidez','amarillo','Amarillo','Calidez · Alegría · Optimismo')" style="background:#FEFCE8; color:#713f12;">
+        <div class="swatch-dot" style="background:#D97706;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Amarillo</span>
+          <span class="swatch-emotion">Alegría · Optimismo</span>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="selectColor(this,'#6B21A8','#F5F3FF','creatividad','morado','Morado','Creatividad · Misterio · Lujo')" style="background:#FAF5FF; color:#6b21a8;">
+        <div class="swatch-dot" style="background:#9333EA;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Morado</span>
+          <span class="swatch-emotion">Creatividad · Lujo</span>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="selectColor(this,'#1F2937','#F3F4F6','seriedad','negro','Negro','Elegancia · Seriedad · Poder')" style="background:#F9FAFB; color:#1f2937;">
+        <div class="swatch-dot" style="background:#1F2937;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Negro</span>
+          <span class="swatch-emotion">Elegancia · Poder</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="poster-preview" id="poster" style="background:#B91C1C; color:#F5F5F5;">
+        <div class="poster-badge">Colegio San Juan</div>
+        <div class="poster-title">Torneo de Fútbol</div>
+        <div class="poster-sub">Sábado 14 de Junio</div>
+        <div class="poster-btn">¡Inscríbete ya!</div>
+      </div>
+      <div class="color-fact" id="color-fact">
+        💡 El <strong>rojo</strong> activa el sistema nervioso y aumenta la frecuencia cardíaca. ¡Por eso los restaurantes de comida rápida lo usan para que comas más rápido!
+      </div>
+    </div>
+  </div>
+
+  <!-- MEZCLADOR DE COLORES -->
+  <div class="card mixer-section">
+    <div class="card-title">🧪 Laboratorio de Mezclas</div>
+    <div class="mixer-title">¿Qué pasa cuando mezclas colores?</div>
+    <div class="mixer-grid">
+      <div>
+        <div class="mixer-color" id="mix-c1" style="background:#F97316;"></div>
+        <div class="mixer-label" id="mix-n1">Naranja</div>
+      </div>
+      <div>
+        <div class="mixer-arrow">+</div>
+      </div>
+      <div>
+        <div class="mixer-color" id="mix-c2" style="background:#A855F7;"></div>
+        <div class="mixer-label" id="mix-n2">Morado</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin: 10px 0;">
+      <div class="mixer-arrow">↓</div>
+      <div class="mixer-color" id="mix-result" style="background:#8B5E3C; margin: 6px auto;"></div>
+      <div class="mixer-result" id="mix-name">Color terciario café</div>
+    </div>
+    <div class="mixer-btns">
+      <button class="mixer-btn" onclick="setMix('#EF4444','Rojo','#FACC15','Amarillo','#F97316','Naranja — mezcla primaria')">
+        <span class="dot" style="background:#EF4444;"></span> Rojo +
+        <span class="dot" style="background:#FACC15;"></span> Amarillo
+      </button>
+      <button class="mixer-btn" onclick="setMix('#3B82F6','Azul','#FACC15','Amarillo','#22C55E','¡Verde! Color secundario')">
+        <span class="dot" style="background:#3B82F6;"></span> Azul +
+        <span class="dot" style="background:#FACC15;"></span> Amarillo
+      </button>
+      <button class="mixer-btn" onclick="setMix('#EF4444','Rojo','#3B82F6','Azul','#9333EA','¡Morado! Color secundario')">
+        <span class="dot" style="background:#EF4444;"></span> Rojo +
+        <span class="dot" style="background:#3B82F6;"></span> Azul
+      </button>
+      <button class="mixer-btn" onclick="setMix('#9333EA','Morado','#F97316','Naranja','#8B5E3C','Café terroso — terciario')">
+        <span class="dot" style="background:#9333EA;"></span> Morado +
+        <span class="dot" style="background:#F97316;"></span> Naranja
+      </button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-box">
+    <div class="quiz-question">🧩 <span>¿Qué color usarías para una campaña de una nueva app de meditación?</span></div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="checkQuiz(this,'wrong','q1')">🔴 Rojo</button>
+      <button class="quiz-opt" onclick="checkQuiz(this,'correct','q1')">💙 Azul suave</button>
+      <button class="quiz-opt" onclick="checkQuiz(this,'wrong','q1')">🟡 Amarillo intenso</button>
+      <button class="quiz-opt" onclick="checkQuiz(this,'wrong','q1')">🖤 Negro</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q1"></div>
+  </div>
+
+  <div class="dato-card">
+    💗 <span><strong>Dato real:</strong> El color rosa se usó en algunas cárceles en los 80s para reducir la agresividad de los presos. ¡Los colores pueden cambiar el comportamiento!</span>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" disabled>← Anterior</button>
+    <button class="nav-btn primary" onclick="switchTab(1)">Siguiente: Tipografía →</button>
+  </div>
+</div>
+
+<!-- ========= SECCIÓN 2: TIPOGRAFÍA ========= -->
+<div class="section" id="sec1">
+  <div class="station-tag">Estación 2 de 3</div>
+  <h2 class="section-title">La Voz del Texto</h2>
+  <p class="section-desc">La fuente que eliges transmite una personalidad. Selecciona una familia tipográfica y ajusta el tamaño:</p>
+
+  <div class="font-lab">
+    <div class="font-list">
+      <button class="font-btn active" onclick="setFont(this,&quot;'Playfair Display', serif&quot;,'#059669','Clásica','Usada en revistas y libros de lujo. Transmite elegancia y tradición.')">
+        <span class="font-sample" style="font-family:'Playfair Display',serif;">Serif</span>
+        <span class="font-desc">Clásica · Elegante</span>
+      </button>
+      <button class="font-btn" onclick="setFont(this,&quot;'DM Sans', sans-serif&quot;,'#2563EB','Moderna','Limpia y directa. Común en interfaces digitales y apps actuales.')">
+        <span class="font-sample" style="font-family:'DM Sans',sans-serif;">Sans-Serif</span>
+        <span class="font-desc">Moderna · Digital</span>
+      </button>
+      <button class="font-btn" onclick="setFont(this,&quot;'Source Code Pro', monospace&quot;,'#7C3AED','Técnica','Un carácter por espacio. Usada en código y diseño retro-tecnológico.')">
+        <span class="font-sample" style="font-family:'Source Code Pro',monospace;">Mono</span>
+        <span class="font-desc">Técnica · Retro</span>
+      </button>
+      <button class="font-btn" onclick="setFont(this,&quot;'Pacifico', cursive&quot;,'#EC4899','Script','Redondeada y expresiva. Ideal para marcas juveniles e informales.')">
+        <span class="font-sample" style="font-family:'Pacifico',cursive;">Script</span>
+        <span class="font-desc">Informal · Expresiva</span>
+      </button>
+      <button class="font-btn" onclick="setFont(this,&quot;'Anton', sans-serif&quot;,'#D97706','Impacto','Gruesa y condensada. Perfecta para titulares de revistas y posters.')">
+        <span class="font-sample" style="font-family:'Anton',sans-serif;">Display</span>
+        <span class="font-desc">Impacto · Posters</span>
+      </button>
+      <button class="font-btn" onclick="setFont(this,&quot;'Nunito', sans-serif&quot;,'#0D9488','Amigable','Redondeada y acogedora. Común en apps para jóvenes y niños.')">
+        <span class="font-sample" style="font-family:'Nunito',sans-serif;">Rounded</span>
+        <span class="font-desc">Amigable · Joven</span>
+      </button>
+    </div>
+    <div>
+      <div class="font-preview" id="font-preview">
+        <div class="preview-heading" id="preview-h" style="font-family:'Playfair Display',serif;">El Arte de Comunicar</div>
+        <div class="preview-body" id="preview-b" style="font-family:'Playfair Display',serif;">La forma en que se ven las palabras es tan importante como lo que dicen. Un buen diseño facilita la lectura y conecta con el usuario.</div>
+        <span class="font-tag" id="font-tag" style="background:#ECFDF5; color:#059669;">Clásica — Revistas y libros de lujo</span>
+      </div>
+      <div class="size-control">
+        <label>Tamaño:</label>
+        <input type="range" min="12" max="48" value="29" id="size-slider" oninput="updateSize(this.value)">
+        <span class="size-val" id="size-val">29px</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- JERARQUÍA TIPOGRÁFICA -->
+  <div class="card" style="margin-top: 1rem;">
+    <div class="card-title">📊 Jerarquía Visual — ¿A qué lees primero?</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem; line-height:1.5;">El tamaño y el peso guían los ojos. Mira cómo el cerebro prioriza la lectura:</p>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="font-size:2rem; font-weight:900; flex:1; line-height:1;">Título H1</div>
+        <span style="font-size:0.7rem; background:var(--purple-light); color:var(--purple); padding:2px 8px; border-radius:100px; font-weight:800; white-space:nowrap;">👁️ Lees 1°</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="font-size:1.3rem; font-weight:700; flex:1;">Subtítulo H2</div>
+        <span style="font-size:0.7rem; background:#EFF6FF; color:#1D4ED8; padding:2px 8px; border-radius:100px; font-weight:800; white-space:nowrap;">👁️ Lees 2°</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="font-size:1rem; font-weight:600; color:var(--muted); flex:1;">Texto de apoyo H3</div>
+        <span style="font-size:0.7rem; background:#F0FDF4; color:#166534; padding:2px 8px; border-radius:100px; font-weight:800; white-space:nowrap;">👁️ Lees 3°</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="font-size:0.88rem; font-weight:400; color:var(--muted); flex:1; line-height:1.6;">Cuerpo de texto normal para párrafos largos con información detallada.</div>
+        <span style="font-size:0.7rem; background:var(--bg); color:var(--muted); padding:2px 8px; border-radius:100px; font-weight:800; white-space:nowrap;">👁️ Lees 4°</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ TIPOGRAFÍA -->
+  <div class="font-quiz">
+    <div class="font-quiz-q">🧩 <span>¿Cuál de estas opciones es MÁS legible para un párrafo largo en pantalla?</span></div>
+    <div class="fq-preview">
+      <div class="fq-card" onclick="checkFQ(this, true)" id="fq-a">
+        <div class="fq-label">Opción A</div>
+        <div class="fq-text" style="font-size:14px; font-family:Arial,sans-serif; line-height:1.7; color:#374151;">Diseñar es resolver problemas de forma visual. Cada decisión importa.</div>
+      </div>
+      <div class="fq-card" onclick="checkFQ(this, false)" id="fq-b">
+        <div class="fq-label">Opción B</div>
+        <div class="fq-text" style="font-size:9px; font-family:Impact,fantasy; letter-spacing:0.05em; line-height:1.2; color:#6B7280; text-transform:uppercase;">DISEÑAR ES RESOLVER PROBLEMAS DE FORMA VISUAL. CADA DECISIÓN IMPORTA.</div>
+      </div>
+    </div>
+    <div class="quiz-feedback" id="fb-fq"></div>
+  </div>
+
+  <div class="dato-card">
+    💗 <span><strong>Dato real:</strong> El cerebro tarda solo 13 milisegundos en distinguir entre una fuente serif y una sans-serif. ¡Juzgas un texto antes de leerlo!</span>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" onclick="switchTab(0)">← Colores</button>
+    <button class="nav-btn primary" onclick="switchTab(2)">Siguiente: Composición →</button>
+  </div>
+</div>
+
+<!-- ========= SECCIÓN 3: COMPOSICIÓN ========= -->
+<div class="section" id="sec2">
+  <div class="station-tag">Estación 3 de 3</div>
+  <h2 class="section-title">Jerarquía y Espacio</h2>
+  <p class="section-desc">La composición decide si tu diseño funciona o no. Organiza los elementos en el lienzo y descubre las reglas invisibles:</p>
+
+  <div class="comp-lab">
+    <div class="comp-list">
+      <button class="comp-btn active" onclick="setComp(this,'center')">
+        Centrado
+        <span class="comp-desc">Formal · Simétrico</span>
+      </button>
+      <button class="comp-btn" onclick="setComp(this,'left')">
+        Izquierda
+        <span class="comp-desc">Moderno · Dinámico</span>
+      </button>
+      <button class="comp-btn" onclick="setComp(this,'image-top')">
+        Imagen arriba
+        <span class="comp-desc">Visual · Llamativo</span>
+      </button>
+      <button class="comp-btn" onclick="setComp(this,'minimal')">
+        Minimalista
+        <span class="comp-desc">Limpio · Elegante</span>
+      </button>
+      <button class="comp-btn" onclick="setComp(this,'grid')">
+        En cuadrícula
+        <span class="comp-desc">Organizado · Info</span>
+      </button>
+    </div>
+    <div class="comp-canvas" id="comp-canvas">
+      <div class="comp-line" id="cline" style="margin: 0 auto;"></div>
+      <div class="comp-h1" id="ch1" style="text-align:center;">Título Principal</div>
+      <div class="comp-h2" id="ch2" style="text-align:center;">Subtítulo de apoyo para jerarquía visual.</div>
+      <div style="text-align:center;">
+        <div class="comp-cta" id="ccta">BOTÓN DE ACCIÓN</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGLA DE TERCIOS -->
+  <div class="card" style="margin-top:1rem;">
+    <div class="card-title">La Regla de los Tercios</div>
+    <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1rem; line-height:1.6;">
+      Divide mentalmente cualquier lienzo en una cuadrícula de <strong>3 columnas y 3 filas</strong>. Los cuatro puntos donde se cruzan las líneas se llaman <strong>puntos de interés</strong>. Fotógrafos y diseñadores colocan los elementos más importantes en esos puntos, porque el ojo humano los recorre naturalmente al ver una imagen.
+    </p>
+    <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1rem; line-height:1.6;">
+      Un diseño con el título exactamente centrado se siente estático. El mismo título colocado en un punto de interés se siente dinámico y más atractivo, aunque el espectador no sepa explicar por qué.
+    </p>
+    <div style="position:relative; height:180px; background:#F9FAFB; border-radius:var(--radius-sm); border:1.5px solid var(--border); overflow:hidden;">
+      <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr 1fr;">
+        <div style="border:1px dashed rgba(124,58,237,0.25);"></div><div style="border:1px dashed rgba(124,58,237,0.25);"></div><div style="border:1px dashed rgba(124,58,237,0.25);"></div>
+        <div style="border:1px dashed rgba(124,58,237,0.25);"></div><div style="border:1px dashed rgba(124,58,237,0.25);"></div><div style="border:1px dashed rgba(124,58,237,0.25);"></div>
+        <div style="border:1px dashed rgba(124,58,237,0.25);"></div><div style="border:1px dashed rgba(124,58,237,0.25);"></div><div style="border:1px dashed rgba(124,58,237,0.25);"></div>
+      </div>
+      <div style="position:absolute; width:13px; height:13px; background:#F97316; border-radius:50%; border:2px solid white; box-shadow:0 1px 4px rgba(0,0,0,0.2); transform:translate(-50%,-50%); left:33.3%; top:33.3%;"></div>
+      <div style="position:absolute; width:13px; height:13px; background:#F97316; border-radius:50%; border:2px solid white; box-shadow:0 1px 4px rgba(0,0,0,0.2); transform:translate(-50%,-50%); left:66.6%; top:33.3%;"></div>
+      <div style="position:absolute; width:13px; height:13px; background:#F97316; border-radius:50%; border:2px solid white; box-shadow:0 1px 4px rgba(0,0,0,0.2); transform:translate(-50%,-50%); left:33.3%; top:66.6%;"></div>
+      <div style="position:absolute; width:13px; height:13px; background:#F97316; border-radius:50%; border:2px solid white; box-shadow:0 1px 4px rgba(0,0,0,0.2); transform:translate(-50%,-50%); left:66.6%; top:66.6%;"></div>
+      <div style="position:absolute; background:var(--purple-light); border:2px solid var(--purple-mid); border-radius:8px; font-size:0.65rem; font-weight:800; color:var(--purple); padding:4px 10px; left:calc(33.3% - 40px); top:calc(33.3% - 14px);">Imagen</div>
+      <div style="position:absolute; background:var(--purple-light); border:2px solid var(--purple-mid); border-radius:8px; font-size:0.65rem; font-weight:800; color:var(--purple); padding:4px 10px; left:calc(66.6% - 40px); top:calc(66.6% - 14px);">Texto</div>
+      <div style="position:absolute; background:#FEF3C7; border:2px solid #D97706; border-radius:8px; font-size:0.65rem; font-weight:800; color:#92400E; padding:4px 10px; left:calc(66.6% - 30px); top:calc(33.3% - 14px);">CTA</div>
+    </div>
+    <p style="font-size:0.78rem; color:var(--muted); margin-top:8px;">Los puntos naranjas son los puntos de interés. Los elementos del diseño están colocados sobre ellos.</p>
+  </div>
+
+  <!-- ESPACIO NEGATIVO -->
+  <div class="card">
+    <div class="card-title">🌊 Espacio Negativo — El poder del vacío</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.75rem; line-height:1.5;">El espacio vacío NO es desperdicio. Guía la mirada y da respiro al diseño:</p>
+    <div class="negative-demo">
+      <div class="neg-card" style="padding: 4px;">
+        <div class="neg-label">❌ Sin espacio</div>
+        <div style="background:#FFF; padding: 20px 4px 4px; font-size:0.7rem; font-weight:700; line-height:1.3; color:#374151; display:flex; flex-direction:column; gap:2px;">
+          <div style="background:#EEE; padding:3px; border-radius:4px;">TÍTULO GRANDE</div>
+          <div style="background:#DDD; padding:3px; border-radius:4px; font-size:0.65rem;">Subtítulo aquí mismo</div>
+          <div style="background:#EEE; padding:3px; border-radius:4px; font-size:0.6rem;">Texto cuerpo directo sin espacios</div>
+          <div style="background:#3B82F6; color:white; padding:3px; border-radius:4px; font-size:0.6rem; text-align:center;">BOTÓN</div>
+        </div>
+      </div>
+      <div class="neg-card" style="padding: 4px;">
+        <div class="neg-label">✅ Con espacio</div>
+        <div style="background:#FFF; padding: 20px 12px 12px; display:flex; flex-direction:column; gap:10px;">
+          <div style="background:#EEE; padding:5px 8px; border-radius:4px; font-size:0.7rem; font-weight:700;">TÍTULO GRANDE</div>
+          <div style="background:#DDD; padding:4px 8px; border-radius:4px; font-size:0.63rem; font-weight:700; color:#6B7280;">Subtítulo aquí</div>
+          <div style="background:#3B82F6; color:white; padding:5px 12px; border-radius:100px; font-size:0.6rem; font-weight:800; text-align:center; align-self:flex-start;">BOTÓN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-box">
+    <div class="quiz-question">🧩 <span>Un póster de concierto tiene 12 elementos distintos en el mismo tamaño. ¿Cuál es el problema principal?</span></div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="checkQuiz(this,'wrong','q2')">Muy pocos colores</button>
+      <button class="quiz-opt" onclick="checkQuiz(this,'correct','q2')">No hay jerarquía visual</button>
+      <button class="quiz-opt" onclick="checkQuiz(this,'wrong','q2')">La fuente es muy pequeña</button>
+      <button class="quiz-opt" onclick="checkQuiz(this,'wrong','q2')">Está en blanco y negro</button>
+    </div>
+    <div class="quiz-feedback" id="fb-q2"></div>
+  </div>
+
+  <!-- GLOSARIO -->
+  <div class="glosario">
+    <div class="glosario-header">📖 Glosario de Diseño</div>
+    <div class="glosario-item">
+      <span class="glosario-term">Jerarquía</span>
+      <span class="glosario-def">Organización visual que indica qué es más importante. El tamaño, peso y posición crean el orden de lectura.</span>
+    </div>
+    <div class="glosario-item">
+      <span class="glosario-term">Espacio negativo</span>
+      <span class="glosario-def">El área vacía alrededor de los elementos. Un buen diseño respira y no abruma al espectador.</span>
+    </div>
+    <div class="glosario-item">
+      <span class="glosario-term">Alineación</span>
+      <span class="glosario-def">Colocar elementos en líneas invisibles. Crea orden y coherencia aunque no se vean las líneas.</span>
+    </div>
+    <div class="glosario-item">
+      <span class="glosario-term">Regla de tercios</span>
+      <span class="glosario-def">Dividir el espacio en una cuadrícula 3×3 y colocar los elementos clave en los puntos de intersección.</span>
+    </div>
+    <div class="glosario-item">
+      <span class="glosario-term">CTA</span>
+      <span class="glosario-def">Call To Action (Llamado a la acción). El botón o elemento que le dice al usuario qué hacer: "Comprar", "Regístrate", etc.</span>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" onclick="switchTab(1)">← Tipografía</button>
+    <button class="nav-btn primary" onclick="switchTab(3)">🏆 ¡Ir al Reto Final!</button>
+  </div>
+</div>
+
+<!-- ========= SECCIÓN 4: RETO FINAL ========= -->
+<div class="section" id="sec3">
+  <div class="station-tag">🏆 Reto Final</div>
+  <h2 class="section-title">Diseña tu Propio Cartel</h2>
+  <p class="section-desc">Aplica todo lo que aprendiste. Elige un evento real de tu colegio y diseña mentalmente su afiche respondiendo estas preguntas:</p>
+
+  <!-- MINI PREVIEW INTERACTIVO -->
+  <div class="card" style="margin-top:1rem;">
+    <div class="card-title">👁️ Vista Previa — Construye tu cartel aquí</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">Personaliza los controles para ver cómo quedaría visualmente:</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:1rem;">
+      <div>
+        <label style="font-size:0.78rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; display:block; margin-bottom:4px;">Color de fondo</label>
+        <input type="color" id="bg-color" value="#4F46E5" style="width:100%; height:38px; border-radius:8px; border:1.5px solid var(--border); cursor:pointer;" oninput="updateMiniPoster()">
+      </div>
+      <div>
+        <label style="font-size:0.78rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; display:block; margin-bottom:4px;">Color de texto</label>
+        <input type="color" id="txt-color" value="#FFFFFF" style="width:100%; height:38px; border-radius:8px; border:1.5px solid var(--border); cursor:pointer;" oninput="updateMiniPoster()">
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:1rem;">
+      <div>
+        <label style="font-size:0.78rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; display:block; margin-bottom:4px;">Título del evento</label>
+        <input type="text" id="mp-title" value="Mi Evento" style="width:100%; padding:8px 10px; border-radius:8px; border:1.5px solid var(--border); font-family:Nunito,sans-serif; font-size:0.88rem;" oninput="updateMiniPoster()">
+      </div>
+      <div>
+        <label style="font-size:0.78rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; display:block; margin-bottom:4px;">Fecha o subtítulo</label>
+        <input type="text" id="mp-sub" value="Sábado 14 de Junio" style="width:100%; padding:8px 10px; border-radius:8px; border:1.5px solid var(--border); font-family:Nunito,sans-serif; font-size:0.88rem;" oninput="updateMiniPoster()">
+      </div>
+    </div>
+
+    <div>
+      <label style="font-size:0.78rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; display:block; margin-bottom:6px;">Tipografía del título</label>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1rem;">
+        <button onclick="setMPFont(this,'Georgia,serif')" class="mixer-btn" style="font-family:Georgia,serif;">Serif</button>
+        <button onclick="setMPFont(this,'Arial,sans-serif')" class="mixer-btn" style="font-family:Arial;">Sans</button>
+        <button onclick="setMPFont(this,'Impact,fantasy')" class="mixer-btn" style="font-family:Impact;">Display</button>
+        <button onclick="setMPFont(this,'\"Courier New\",monospace')" class="mixer-btn" style="font-family:'Courier New';">Mono</button>
+        <button onclick="setMPFont(this,'Nunito,sans-serif')" class="mixer-btn" style="font-family:Nunito;">Rounded</button>
+      </div>
+    </div>
+
+    <!-- MINI POSTER RESULTADO -->
+    <div id="mini-poster" style="border-radius:16px; padding:2rem 1.5rem; text-align:center; transition:all 0.4s; background:#4F46E5; color:white; min-height:160px; display:flex; flex-direction:column; justify-content:center; gap:10px;">
+      <div style="font-size:0.65rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; opacity:0.7;" id="mp-badge">Mi Institución</div>
+      <div style="font-size:1.6rem; font-weight:900; line-height:1.2; transition:font-family 0.3s;" id="mp-heading">Mi Evento</div>
+      <div style="opacity:0.8; font-size:0.88rem;" id="mp-subheading">Sábado 14 de Junio</div>
+      <div style="display:inline-block; border:2px solid rgba(255,255,255,0.6); padding:8px 20px; border-radius:100px; font-size:0.8rem; font-weight:800; margin:0 auto;">¡Participa ya!</div>
+    </div>
+  </div>
+
+  <div style="background:var(--teal-light); border:2px solid var(--teal); border-radius:var(--radius); padding:1.25rem; margin-top:1rem;">
+    <div style="font-weight:900; font-size:1rem; color:var(--teal); margin-bottom:0.5rem;">🎓 ¿Qué aprendiste hoy?</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px;">
+      <div style="background:white; border-radius:var(--radius-sm); padding:10px; font-size:0.82rem; font-weight:700; color:var(--text);">🎨 Los colores generan emociones específicas</div>
+      <div style="background:white; border-radius:var(--radius-sm); padding:10px; font-size:0.82rem; font-weight:700; color:var(--text);">🔤 La tipografía tiene personalidad propia</div>
+      <div style="background:white; border-radius:var(--radius-sm); padding:10px; font-size:0.82rem; font-weight:700; color:var(--text);">📐 La jerarquía guía la mirada del espectador</div>
+      <div style="background:white; border-radius:var(--radius-sm); padding:10px; font-size:0.82rem; font-weight:700; color:var(--text);">🌊 El espacio vacío también comunica</div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" onclick="switchTab(2)">← Composición</button>
+    <button class="nav-btn primary" onclick="celebration()">🎉 ¡Completé el laboratorio!</button>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<div class="toast" id="toast">
+  <span id="toast-icon">✅</span>
+  <span id="toast-msg">¡Correcto!</span>
+</div>
+
+<script>
+let xp = 0;
+let earnedMap = {};
+let mpFont = 'Nunito,sans-serif';
+
+function switchTab(n) {
+  document.querySelectorAll('.section').forEach((s,i) => s.classList.toggle('active', i===n));
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===n));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function addXP(amount, key) {
+  if(earnedMap[key]) return;
+  earnedMap[key] = true;
+  xp += amount;
+  document.getElementById('xp-label').textContent = xp + ' XP';
+  const pct = Math.min(10 + xp * 1.5, 100);
+  document.getElementById('global-progress').style.width = pct + '%';
+  const starThresholds = [20, 50, 100, 180, 300];
+  starThresholds.forEach((t,i) => {
+    if(xp >= t) document.getElementById('s'+(i+1)).classList.add('lit');
+  });
+}
+
+const colorFacts = {
+  rojo: '💡 El <strong>rojo</strong> aumenta la frecuencia cardíaca y la urgencia. ¡Por eso los restaurantes lo usan!',
+  azul: '💡 El <strong>azul</strong> genera confianza y calma. ¡Las redes sociales, bancos y apps de salud lo usan por eso!',
+  verde: '💡 El <strong>verde</strong> evoca naturaleza, crecimiento y salud. ¡Perfecto para marcas ecológicas!',
+  amarillo: '💡 El <strong>amarillo</strong> es el más visible del espectro. ¡Por eso lo usan en señales de tráfico!',
+  morado: '💡 El <strong>morado</strong> históricamente era el color de la realeza (era el tinte más caro de producir).',
+  negro: '💡 El <strong>negro</strong> comunica lujo y seriedad. Marcas premium como Apple y Nike lo usan estratégicamente.'
+};
+
+function selectColor(el, bg, text, key, id, name, emotions) {
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  const poster = document.getElementById('poster');
+  poster.style.background = bg;
+  poster.style.color = text;
+  document.getElementById('color-fact').innerHTML = colorFacts[id] || '';
+  addXP(10, 'color_'+id);
+  showToast('🎨 '+name+': '+emotions, '');
+}
+
+function setMix(c1,n1,c2,n2,cr,name) {
+  document.getElementById('mix-c1').style.background = c1;
+  document.getElementById('mix-n1').textContent = n1;
+  document.getElementById('mix-c2').style.background = c2;
+  document.getElementById('mix-n2').textContent = n2;
+  document.getElementById('mix-result').style.background = cr;
+  document.getElementById('mix-name').textContent = name;
+  addXP(8, 'mix_'+n1+n2);
+  showToast('🧪 '+name, '');
+}
+
+function checkQuiz(btn, type, qid) {
+  const siblings = btn.closest('.quiz-options').querySelectorAll('.quiz-opt');
+  siblings.forEach(b => b.disabled = true);
+  btn.classList.add(type);
+  const fb = document.getElementById('fb-'+qid);
+  if(type === 'correct') {
+    fb.style.color = '#059669';
+    fb.textContent = '✅ ¡Exacto! El azul suave transmite paz, ideal para meditación.';
+    addXP(20, 'quiz_'+qid);
+    showToast('🏆 +20 XP — ¡Respuesta correcta!', '');
+  } else {
+    fb.style.color = '#DC2626';
+    if(qid==='q1') fb.textContent = '❌ Ese color no transmite calma. El azul suave es la mejor opción.';
+    else if(qid==='q2') fb.textContent = '❌ El problema es la jerarquía: cuando todo tiene el mismo tamaño, nada destaca.';
+    addXP(5, 'quiz_'+qid+'_tried');
+  }
+}
+
+function checkFQ(card, isCorrect) {
+  const cards = document.querySelectorAll('.fq-card');
+  cards.forEach(c => c.style.pointerEvents='none');
+  const fb = document.getElementById('fb-fq');
+  if(isCorrect) {
+    card.classList.add('chosen-correct');
+    fb.style.color = '#059669';
+    fb.textContent = '✅ ¡Correcto! Fuente legible, tamaño adecuado y buen interlineado hacen la diferencia.';
+    addXP(20, 'quiz_fq');
+    showToast('🏆 +20 XP — ¡Gran ojo tipográfico!', '');
+  } else {
+    card.classList.add('chosen-wrong');
+    fb.style.color = '#DC2626';
+    fb.textContent = '❌ Mayúsculas + fuente compacta + tamaño pequeño = muy difícil de leer.';
+    addXP(5, 'quiz_fq_tried');
+  }
+}
+
+const fontFacts = {
+  serif: { color:'#059669', bg:'#ECFDF5', label:'Clásica — Revistas y libros de lujo' },
+  sans: { color:'#2563EB', bg:'#EFF6FF', label:'Moderna — Interfaces digitales y apps' },
+  mono: { color:'#7C3AED', bg:'#F5F3FF', label:'Técnica — Código y diseño retro-tecnológico' },
+  script: { color:'#EC4899', bg:'#FCE7F3', label:'Script — Marcas juveniles e informales' },
+  display: { color:'#D97706', bg:'#FEF3C7', label:'Display — Titulares y posters de impacto' },
+  rounded: { color:'#0D9488', bg:'#CCFBF1', label:'Amigable — Apps y público joven' }
+};
+
+function setFont(btn, ff, clr, key, desc) {
+  document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const h = document.getElementById('preview-h');
+  const b2 = document.getElementById('preview-b');
+  const tag = document.getElementById('font-tag');
+  h.style.fontFamily = ff;
+  b2.style.fontFamily = ff;
+  const fkey = Object.keys(fontFacts)[Array.from(document.querySelectorAll('.font-btn')).indexOf(btn)];
+  const info = fontFacts[fkey] || {color:clr, bg:'#F3F4F6', label:desc};
+  tag.style.background = info.bg;
+  tag.style.color = info.color;
+  tag.textContent = info.label;
+  addXP(8, 'font_'+key);
+  showToast('🔤 '+desc, '');
+}
+
+function updateSize(val) {
+  document.getElementById('preview-h').style.fontSize = val+'px';
+  document.getElementById('size-val').textContent = val+'px';
+  addXP(3, 'size_slider');
+}
+
+const compConfigs = {
+  center: () => {
+    setCompStyle('center','center','center','40px');
+    showToast('📐 Alineación central — Formal y simétrico','');
+  },
+  left: () => {
+    setCompStyle('flex-start','left','left','0');
+    showToast('📐 Alineación izquierda — Moderno y dinámico','');
+  },
+  'image-top': () => {
+    const c = document.getElementById('comp-canvas');
+    c.innerHTML = `<div class="comp-img-placeholder" style="height:80px; background:linear-gradient(135deg,#E0E7FF,#C7D2FE);">🖼️ Imagen del evento</div>
+      <div class="comp-h1" style="text-align:left; margin-bottom:4px;">Título Principal</div>
+      <div class="comp-h2" style="text-align:left;">Subtítulo de apoyo visual.</div>
+      <div><div class="comp-cta" style="background:var(--purple);">BOTÓN DE ACCIÓN</div></div>`;
+    showToast('📐 Imagen arriba — Visual y llamativo','');
+  },
+  minimal: () => {
+    const c = document.getElementById('comp-canvas');
+    c.innerHTML = `<div style="height:80px;"></div>
+      <div style="font-size:2rem; font-weight:900; text-align:center; letter-spacing:-0.02em; color:var(--text);">Título</div>
+      <div style="width:30px; height:2px; background:var(--purple); margin:1rem auto;"></div>
+      <div style="font-size:0.82rem; text-align:center; color:var(--muted);">Menos es más.</div>
+      <div style="height:40px;"></div>`;
+    showToast('📐 Minimalista — El espacio es el diseño','');
+  },
+  grid: () => {
+    const c = document.getElementById('comp-canvas');
+    c.innerHTML = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div style="background:#EDE9FE; border-radius:8px; padding:10px; font-size:0.78rem; font-weight:700; color:#6D28D9;">📅 Fecha<br><strong>14 Jun</strong></div>
+      <div style="background:#DBEAFE; border-radius:8px; padding:10px; font-size:0.78rem; font-weight:700; color:#1D4ED8;">📍 Lugar<br><strong>Auditorio</strong></div>
+      <div style="grid-column:span 2; background:#F3F4F6; border-radius:8px; padding:10px; text-align:center; font-weight:900; font-size:1.1rem;">Título Principal</div>
+      <div style="grid-column:span 2; text-align:center;">
+        <div class="comp-cta">INSCRIBIRSE</div>
+      </div>
+    </div>`;
+    showToast('📐 Cuadrícula — Organizado y claro','');
+  }
+};
+
+function setComp(btn, type) {
+  document.querySelectorAll('.comp-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const c = document.getElementById('comp-canvas');
+  c.innerHTML = `<div class="comp-line" id="cline"></div><div class="comp-h1" id="ch1">Título Principal</div><div class="comp-h2" id="ch2">Subtítulo de apoyo para jerarquía visual.</div><div><div class="comp-cta" id="ccta">BOTÓN DE ACCIÓN</div></div>`;
+  if(compConfigs[type]) compConfigs[type]();
+  addXP(8, 'comp_'+type);
+}
+
+function setCompStyle(align, textAlign1, textAlign2, lineMargin) {
+  const c = document.getElementById('comp-canvas');
+  c.style.alignItems = align;
+  const h1 = document.getElementById('ch1');
+  const h2 = document.getElementById('ch2');
+  const line = document.getElementById('cline');
+  if(h1) h1.style.textAlign = textAlign1;
+  if(h2) h2.style.textAlign = textAlign2;
+  if(line) { line.style.margin = lineMargin === 'center' ? '0 auto 10px' : '0 0 10px'; }
+}
+
+function snapToThirds(id, left, top) {
+  const el = document.getElementById(id);
+  el.style.left = 'calc('+left+' - 40px)';
+  el.style.top = 'calc('+top+' - 14px)';
+  addXP(10, 'thirds_'+id);
+  showToast('📏 ¡Bien colocado en el punto de interés!','');
+}
+
+function updateMiniPoster() {
+  const mp = document.getElementById('mini-poster');
+  const bg = document.getElementById('bg-color').value;
+  const txt = document.getElementById('txt-color').value;
+  const title = document.getElementById('mp-title').value || 'Mi Evento';
+  const sub = document.getElementById('mp-sub').value || '';
+  mp.style.background = bg;
+  mp.style.color = txt;
+  document.getElementById('mp-heading').textContent = title;
+  document.getElementById('mp-subheading').textContent = sub;
+  document.getElementById('mp-heading').style.fontFamily = mpFont;
+  addXP(3, 'poster_customized');
+}
+
+function setMPFont(btn, ff) {
+  mpFont = ff;
+  document.getElementById('mp-heading').style.fontFamily = ff;
+  addXP(5, 'mp_font_'+ff);
+}
+
+function submitReto() {
+  const fields = ['r1','r2','r3','r4'].map(id => document.getElementById(id).value.trim());
+  const filled = fields.filter(f => f.length > 5).length;
+  const result = document.getElementById('reto-result');
+  if(filled === 0) {
+    result.style.color = '#DC2626';
+    result.textContent = '⚠️ Completa al menos una respuesta para continuar.';
+    return;
+  }
+  const msgs = [
+    '🌱 Buen comienzo — ¡Sigue completando las respuestas!',
+    '👍 ¡Vas bien! Estás pensando como diseñador.',
+    '🎨 ¡Excelente! Estás aplicando el pensamiento de diseño.',
+    '🏆 ¡Perfecto! Eres un diseñador en formación. ¡Grandioso trabajo!'
+  ];
+  result.style.color = ['#92400E','#1D4ED8','#166534','#6B21A8'][filled-1];
+  result.textContent = msgs[filled-1];
+  addXP(filled * 25, 'reto_'+filled);
+  showToast('+'+(filled*25)+' XP — ¡Reto enviado!','🏆');
+}
+
+function celebration() {
+  addXP(50, 'completed');
+  showToast('🎉 ¡Laboratorio completado! Eres un diseñador. +50 XP', '🎉');
+  document.getElementById('global-progress').style.width = '100%';
+  ['s1','s2','s3','s4','s5'].forEach(id => document.getElementById(id).classList.add('lit'));
+}
+
+function showToast(msg, icon) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-icon').textContent = icon || '✅';
+  toast.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
